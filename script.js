@@ -32,27 +32,64 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroHeading = document.getElementById('hero-animated-text');
   if (heroHeading) {
     const fullText = heroHeading.textContent.trim();
+    const words = fullText.split(/\s+/);
+    heroHeading.setAttribute('aria-label', fullText);
     heroHeading.innerHTML = '';
 
-    const textSpan = document.createElement('span');
-    textSpan.style.display = 'inline-flex';
+    const linesWrapper = document.createElement('span');
+    linesWrapper.className = 'hero-name-lines';
 
     const baseDelay = pageLoader ? 4.3 : 0.2;
+    const charSpans = [];
+    let globalIdx = 0;
 
-    fullText.split('').forEach((char, idx) => {
-      const span = document.createElement('span');
-      span.className = 'animated-text-char';
-      span.style.animationDelay = `${baseDelay + (idx * 0.04)}s`;
-      span.textContent = char === ' ' ? '\u00A0' : char;
-      textSpan.appendChild(span);
+    words.forEach((word, wordIdx) => {
+      const lineSpan = document.createElement('span');
+      lineSpan.className = `hero-name-line hero-name-line-${wordIdx + 1}`;
+
+      word.split('').forEach((char, charIdx) => {
+        const span = document.createElement('span');
+        span.className = charIdx === 0 ? 'animated-text-char hero-name-cap' : 'animated-text-char';
+        span.style.animationDelay = `${baseDelay + (globalIdx * 0.04)}s`;
+        span.textContent = char;
+
+        const currentIdx = charSpans.length;
+        span.addEventListener('mouseenter', () => {
+          charSpans.forEach((s, i) => {
+            s.classList.remove('is-hovered', 'is-neighbor');
+            if (i === currentIdx) s.classList.add('is-hovered');
+            else if (Math.abs(i - currentIdx) === 1) s.classList.add('is-neighbor');
+          });
+        });
+
+        charSpans.push(span);
+        lineSpan.appendChild(span);
+        globalIdx += 1;
+      });
+
+      linesWrapper.appendChild(lineSpan);
     });
 
-    const underline = document.createElement('span');
-    underline.className = 'animated-text-underline';
-    underline.style.animationDelay = `${baseDelay + (fullText.length * 0.04) + 0.15}s`;
+    linesWrapper.addEventListener('mouseleave', () => {
+      charSpans.forEach((s) => s.classList.remove('is-hovered', 'is-neighbor'));
+    });
 
-    heroHeading.appendChild(textSpan);
-    heroHeading.appendChild(underline);
+    const swashSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    swashSvg.setAttribute('class', 'hero-name-swash');
+    swashSvg.setAttribute('viewBox', '0 0 460 220');
+    swashSvg.setAttribute('preserveAspectRatio', 'none');
+    swashSvg.setAttribute('aria-hidden', 'true');
+
+    const swashPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    swashPath.setAttribute(
+      'd',
+      'M 155 58 C 195 18, 395 28, 415 112 C 432 182, 325 202, 54 202 C 22 202, 16 178, 36 174 C 48 172, 54 184, 42 189'
+    );
+    swashPath.style.animationDelay = `${baseDelay + (globalIdx * 0.04) + 0.1}s`;
+    swashSvg.appendChild(swashPath);
+
+    heroHeading.appendChild(linesWrapper);
+    heroHeading.appendChild(swashSvg);
   }
 
   // Project Database

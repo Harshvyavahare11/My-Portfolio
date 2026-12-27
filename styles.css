@@ -1,8 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap');
 
 :root {
-  --bg-primary: #FFEDF0;
-  --bg-gradient: linear-gradient(135deg, #FFEDF0 0%, #FFF4F5 50%, #FFFBFC 100%);
+  --bg-primary: #FFF0DC;
+  --bg-gradient: linear-gradient(135deg, #FFF0DC 0%, #FFF6EA 50%, #FFFDF9 100%);
   --bg-secondary: #FFFFFF;
   --text-primary: #0F172A;
   --text-secondary: #475569;
@@ -54,8 +54,7 @@ html {
 
 body {
   font-family: var(--font-body);
-  background: linear-gradient(135deg, #FFEDF0 0%, #FFF4F5 50%, #FFFBFC 100%);
-  background-attachment: fixed;
+  background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
@@ -207,7 +206,7 @@ button, input, textarea {
   left: 0;
   right: 0;
   z-index: 1000;
-  background-color: #D50000;
+  background-color: #790B13;
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   transition: all var(--transition-normal);
@@ -215,7 +214,7 @@ button, input, textarea {
 
 .header-scrolled {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-  background-color: #D50000;
+  background-color: #790B13;
 }
 
 .navbar {
@@ -259,7 +258,7 @@ button, input, textarea {
 
 .nav-link:hover {
   background-color: #FFFFFF;
-  color: #D50000;
+  color: #790B13;
   transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
   border-color: #FFFFFF;
@@ -267,7 +266,7 @@ button, input, textarea {
 
 .nav-link.active {
   background-color: #FFFFFF;
-  color: #D50000;
+  color: #790B13;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   font-weight: 700;
 }
@@ -278,7 +277,7 @@ button, input, textarea {
 
 .navbar .btn-primary {
   background-color: #FFFFFF;
-  color: #D50000;
+  color: #790B13;
   border: 1px solid #FFFFFF;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   font-weight: 700;
@@ -286,7 +285,7 @@ button, input, textarea {
 
 .navbar .btn-primary:hover {
   background-color: #F8FAFC;
-  color: #B70000;
+  color: #5C080E;
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
@@ -361,32 +360,73 @@ button, input, textarea {
   letter-spacing: 0.04em;
 }
 
-/* Responsive Single-Line Heading with Animated Text & Underline */
+/* Responsive Two-Line Editorial Serif Heading with Calligraphic Swash */
 .hero-name-mask {
   overflow: visible;
   display: block;
-  margin-bottom: 1rem;
-  padding-bottom: 8px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 14px;
 }
 
 .hero-name-heading {
-  font-family: var(--font-heading);
-  font-size: clamp(2.2rem, 5.2vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--text-primary);
-  line-height: 1.1;
-  white-space: nowrap;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(2.85rem, 6vw, 4.9rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #790B13;
+  line-height: 0.96;
   position: relative;
   display: inline-block;
+  padding: 0.12em 0.75em 0.35em 0.05em;
+  cursor: pointer;
+}
+
+.hero-name-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-name-line {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.hero-name-line-2 {
+  padding-left: 0.85em;
+}
+
+.hero-name-cap {
+  font-size: 1.24em;
+  font-weight: 600;
+  line-height: 0.85;
+  margin-right: 0.02em;
 }
 
 .animated-text-char {
   display: inline-block;
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
   filter: blur(4px);
-  animation: charReveal 0.6s cubic-bezier(0.2, 0.65, 0.3, 0.9) forwards;
+  color: #790B13;
+  animation: charReveal 0.55s cubic-bezier(0.2, 0.65, 0.3, 0.9) forwards;
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1), scale 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease, filter 0.25s ease;
+}
+
+.animated-text-char.is-hovered {
+  translate: 0 -6px;
+  scale: 1.07;
+  color: #A11622;
+  filter: drop-shadow(0 5px 10px rgba(121, 11, 19, 0.22));
+}
+
+.animated-text-char.is-neighbor {
+  translate: 0 -2.5px;
+  scale: 1.02;
 }
 
 @keyframes charReveal {
@@ -397,24 +437,37 @@ button, input, textarea {
   }
 }
 
-.animated-text-underline {
+.hero-name-swash {
   position: absolute;
-  left: 0;
-  bottom: -6px;
-  height: 5px;
+  inset: 0;
   width: 100%;
-  background: linear-gradient(90deg, #D50000 0%, #FF4D4D 50%, #FFD700 100%);
-  border-radius: 999px;
-  transform-origin: left;
-  transform: scaleX(0);
-  opacity: 0;
-  animation: underlineExpand 0.8s ease-out forwards;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 1;
 }
 
-@keyframes underlineExpand {
+.hero-name-swash path {
+  fill: none;
+  stroke: rgba(121, 11, 19, 0.72);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: swashDraw 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: stroke 0.3s ease, stroke-width 0.3s ease, filter 0.3s ease;
+}
+
+.hero-name-heading:hover .hero-name-swash path {
+  stroke: #790B13;
+  stroke-width: 2.7;
+  filter: drop-shadow(0 2px 6px rgba(121, 11, 19, 0.25));
+}
+
+@keyframes swashDraw {
   to {
-    transform: scaleX(1);
-    opacity: 1;
+    stroke-dashoffset: 0;
   }
 }
 
@@ -1126,8 +1179,39 @@ textarea.form-control {
 .footer {
   background-color: var(--bg-secondary);
   border-top: 1px solid var(--border-light);
-  padding: var(--space-lg) 0;
+  padding: 0 0 var(--space-lg);
   text-align: center;
+}
+
+.footer-motto-banner {
+  background: linear-gradient(90deg, #070707 0%, #120807 42%, #3A100A 72%, #681D12 100%);
+  padding: 1.4rem 0;
+  margin-bottom: var(--space-lg);
+}
+
+.footer-motto-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.footer-motto-text,
+.footer-motto-year {
+  font-family: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.footer-motto-text {
+  font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+  letter-spacing: 0.28em;
+}
+
+.footer-motto-year {
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  letter-spacing: 0.04em;
 }
 
 .footer-content {
@@ -1405,7 +1489,7 @@ textarea.form-control {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: #D50000;
+    background-color: #790B13;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
