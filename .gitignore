@@ -1,0 +1,18 @@
+# Python virtual environments
+backend/en/
+backend/venv/
+venv/
+.venv/
+env/
+
+# Python bytecode & cache
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Secret credentials & environment files
+.env
+**/.env
+.env.*
+!.env.example
+!backend/.env.example

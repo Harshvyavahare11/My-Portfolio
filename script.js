@@ -351,73 +351,135 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // 7. Form Validation & Submission
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      
-      const nameInput = document.getElementById('form-name');
-      const emailInput = document.getElementById('form-email');
-      const subjectInput = document.getElementById('form-subject');
-      const messageInput = document.getElementById('form-message');
+  
+// 7. Form Validation & Real Backend Submission
 
-      let isValid = true;
+if (contactForm) {
 
-      // Validate Name
-      if (!nameInput.value.trim()) {
-        showFieldError(nameInput, true);
-        isValid = false;
-      } else {
-        showFieldError(nameInput, false);
-      }
+  contactForm.addEventListener('submit', async (e) => {
 
-      // Validate Email
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailInput.value.trim() || !emailRegex.test(emailInput.value.trim())) {
-        showFieldError(emailInput, true);
-        isValid = false;
-      } else {
-        showFieldError(emailInput, false);
-      }
+    e.preventDefault();
 
-      // Validate Subject
-      if (!subjectInput.value.trim()) {
-        showFieldError(subjectInput, true);
-        isValid = false;
-      } else {
-        showFieldError(subjectInput, false);
-      }
+    const nameInput = document.getElementById('form-name');
+    const emailInput = document.getElementById('form-email');
+    const subjectInput = document.getElementById('form-subject');
+    const messageInput = document.getElementById('form-message');
 
-      // Validate Message
-      if (!messageInput.value.trim()) {
-        showFieldError(messageInput, true);
-        isValid = false;
-      } else {
-        showFieldError(messageInput, false);
-      }
+    const submitButton = contactForm.querySelector(
+      'button[type="submit"]'
+    );
 
-      if (!isValid) {
-        if (formStatusAlert) {
-          formStatusAlert.className = 'form-status error';
-          formStatusAlert.textContent = 'Please fix the highlighted fields before submitting.';
+    // Validate fields
+    let isValid = true;
+
+    if (!nameInput.value.trim()) {
+      showFieldError(nameInput, true);
+      isValid = false;
+    } else {
+      showFieldError(nameInput, false);
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(emailInput.value.trim())) {
+      showFieldError(emailInput, true);
+      isValid = false;
+    } else {
+      showFieldError(emailInput, false);
+    }
+
+    if (!subjectInput.value.trim()) {
+      showFieldError(subjectInput, true);
+      isValid = false;
+    } else {
+      showFieldError(subjectInput, false);
+    }
+
+    if (!messageInput.value.trim()) {
+      showFieldError(messageInput, true);
+      isValid = false;
+    } else {
+      showFieldError(messageInput, false);
+    }
+
+    if (!isValid) {
+      formStatusAlert.className = 'form-status error';
+      formStatusAlert.textContent =
+        'Please fix the highlighted fields before submitting.';
+      return;
+    }
+
+    // Prepare contact form data
+    const formData = {
+      name: nameInput.value.trim(),
+      email: emailInput.value.trim(),
+      subject: subjectInput.value.trim(),
+      message: messageInput.value.trim()
+    };
+
+    try {
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+
+      formStatusAlert.className = 'form-status';
+      formStatusAlert.textContent = '';
+
+      // Send data to Flask backend
+      const response = await fetch(
+        'http://127.0.0.1:5000/api/contact',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
         }
-        return;
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || 'Unable to submit your message.'
+        );
       }
 
-      // Success state
-      if (formStatusAlert) {
-        formStatusAlert.className = 'form-status success';
-        formStatusAlert.textContent = `Thank you, ${nameInput.value.trim()}! Your message has been received. I will get back to you shortly.`;
-      }
+      // Genuine success: backend confirmed database insertion
+      formStatusAlert.className = 'form-status success';
 
+      formStatusAlert.textContent =
+        `Thank you, ${formData.name}! Your message has been submitted successfully.`;
+
+      // Reset only after successful database insertion
       contactForm.reset();
+
       setTimeout(() => {
-        if (formStatusAlert) {
-          formStatusAlert.style.display = 'none';
-          formStatusAlert.className = 'form-status';
-        }
+        formStatusAlert.className = 'form-status';
+        formStatusAlert.textContent = '';
       }, 5000);
-    });
-  }
+
+    } catch (error) {
+
+      console.error('Contact form error:', error);
+
+      formStatusAlert.className = 'form-status error';
+
+      formStatusAlert.textContent =
+        error.message === 'Failed to fetch'
+          ? 'Unable to connect to the server. Please try again later.'
+          : error.message || 'Something went wrong. Please try again.';
+
+    } finally {
+
+      submitButton.disabled = false;
+      submitButton.textContent = 'Send Message';
+
+    }
+
+  });
+
+}
 
   function showFieldError(inputEl, hasError) {
     const parent = inputEl.closest('.form-group');
@@ -429,6 +491,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   }
+
 
   // 8. Pixel Reveal Component for Profile Image
   class PixelReveal {
