@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 0. Page Loader & Typing Animation (50ms character delay)
   const pageLoader = document.getElementById('page-loader');
   const typingTextEl = document.getElementById('typing-text');
-  
+
   if (typingTextEl) {
     const textToType = "I BUILD\nINTELLIGENT SYSTEMS\nTHAT GO BEYOND BOUNDARIES.....";
     let charIndex = 0;
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(typeChar, typingSpeed);
       }
     }
-    
+
     setTimeout(typeChar, 150);
   }
 
@@ -247,8 +247,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!projectsGrid) return;
     projectsGrid.innerHTML = '';
 
-    const filtered = filter === 'all' 
-      ? projectDatabase 
+    const filtered = filter === 'all'
+      ? projectDatabase
       : projectDatabase.filter(p => p.category === filter);
 
     if (filtered.length === 0) {
@@ -315,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modalTitle.textContent = project.title;
     modalImage.src = project.image;
     modalImage.alt = project.title;
-    modalImage.onerror = function() {
+    modalImage.onerror = function () {
       this.src = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='337' viewBox='0 0 600 337'><rect width='100%' height='100%' fill='%23E2E8F0'/><text x='50%' y='50%' font-family='sans-serif' font-size='20' fill='%2364748B' text-anchor='middle' dominant-baseline='middle'>${encodeURIComponent(project.title)} Preview</text></svg>`;
     };
     modalTags.innerHTML = project.tags.map(t => `<span class="project-tag">${t}</span>`).join('');
@@ -351,135 +351,135 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // 7. Form Validation & Submission
-  
-// 7. Form Validation & Real Backend Submission
 
-if (contactForm) {
+  // 7. Form Validation & Real Backend Submission
 
-  contactForm.addEventListener('submit', async (e) => {
+  if (contactForm) {
 
-    e.preventDefault();
+    contactForm.addEventListener('submit', async (e) => {
 
-    const nameInput = document.getElementById('form-name');
-    const emailInput = document.getElementById('form-email');
-    const subjectInput = document.getElementById('form-subject');
-    const messageInput = document.getElementById('form-message');
+      e.preventDefault();
 
-    const submitButton = contactForm.querySelector(
-      'button[type="submit"]'
-    );
+      const nameInput = document.getElementById('form-name');
+      const emailInput = document.getElementById('form-email');
+      const subjectInput = document.getElementById('form-subject');
+      const messageInput = document.getElementById('form-message');
 
-    // Validate fields
-    let isValid = true;
-
-    if (!nameInput.value.trim()) {
-      showFieldError(nameInput, true);
-      isValid = false;
-    } else {
-      showFieldError(nameInput, false);
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailRegex.test(emailInput.value.trim())) {
-      showFieldError(emailInput, true);
-      isValid = false;
-    } else {
-      showFieldError(emailInput, false);
-    }
-
-    if (!subjectInput.value.trim()) {
-      showFieldError(subjectInput, true);
-      isValid = false;
-    } else {
-      showFieldError(subjectInput, false);
-    }
-
-    if (!messageInput.value.trim()) {
-      showFieldError(messageInput, true);
-      isValid = false;
-    } else {
-      showFieldError(messageInput, false);
-    }
-
-    if (!isValid) {
-      formStatusAlert.className = 'form-status error';
-      formStatusAlert.textContent =
-        'Please fix the highlighted fields before submitting.';
-      return;
-    }
-
-    // Prepare contact form data
-    const formData = {
-      name: nameInput.value.trim(),
-      email: emailInput.value.trim(),
-      subject: subjectInput.value.trim(),
-      message: messageInput.value.trim()
-    };
-
-    try {
-
-      submitButton.disabled = true;
-      submitButton.textContent = 'Sending...';
-
-      formStatusAlert.className = 'form-status';
-      formStatusAlert.textContent = '';
-
-      // Send data to Flask backend
-      const response = await fetch(
-        'http://127.0.0.1:5000/api/contact',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(formData)
-        }
+      const submitButton = contactForm.querySelector(
+        'button[type="submit"]'
       );
 
-      const result = await response.json();
+      // Validate fields
+      let isValid = true;
 
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || 'Unable to submit your message.'
-        );
+      if (!nameInput.value.trim()) {
+        showFieldError(nameInput, true);
+        isValid = false;
+      } else {
+        showFieldError(nameInput, false);
       }
 
-      // Genuine success: backend confirmed database insertion
-      formStatusAlert.className = 'form-status success';
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-      formStatusAlert.textContent =
-        `Thank you, ${formData.name}! Your message has been submitted successfully.`;
+      if (!emailRegex.test(emailInput.value.trim())) {
+        showFieldError(emailInput, true);
+        isValid = false;
+      } else {
+        showFieldError(emailInput, false);
+      }
 
-      // Reset only after successful database insertion
-      contactForm.reset();
+      if (!subjectInput.value.trim()) {
+        showFieldError(subjectInput, true);
+        isValid = false;
+      } else {
+        showFieldError(subjectInput, false);
+      }
 
-      setTimeout(() => {
+      if (!messageInput.value.trim()) {
+        showFieldError(messageInput, true);
+        isValid = false;
+      } else {
+        showFieldError(messageInput, false);
+      }
+
+      if (!isValid) {
+        formStatusAlert.className = 'form-status error';
+        formStatusAlert.textContent =
+          'Please fix the highlighted fields before submitting.';
+        return;
+      }
+
+      // Prepare contact form data
+      const formData = {
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        subject: subjectInput.value.trim(),
+        message: messageInput.value.trim()
+      };
+
+      try {
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'Sending...';
+
         formStatusAlert.className = 'form-status';
         formStatusAlert.textContent = '';
-      }, 5000);
 
-    } catch (error) {
+        // Send data to Flask backend
+        const response = await fetch(
+          'https://my-portfolio-api-kpq5.onrender.com',
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+          }
+        );
 
-      console.error('Contact form error:', error);
+        const result = await response.json();
 
-      formStatusAlert.className = 'form-status error';
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.message || 'Unable to submit your message.'
+          );
+        }
 
-      formStatusAlert.textContent =
-        error.message === 'Failed to fetch'
-          ? 'Unable to connect to the server. Please try again later.'
-          : error.message || 'Something went wrong. Please try again.';
+        // Genuine success: backend confirmed database insertion
+        formStatusAlert.className = 'form-status success';
 
-    } finally {
+        formStatusAlert.textContent =
+          `Thank you, ${formData.name}! Your message has been submitted successfully.`;
 
-      submitButton.disabled = false;
-      submitButton.textContent = 'Send Message';
+        // Reset only after successful database insertion
+        contactForm.reset();
 
-    }
+        setTimeout(() => {
+          formStatusAlert.className = 'form-status';
+          formStatusAlert.textContent = '';
+        }, 5000);
 
-  });
+      } catch (error) {
 
-}
+        console.error('Contact form error:', error);
+
+        formStatusAlert.className = 'form-status error';
+
+        formStatusAlert.textContent =
+          error.message === 'Failed to fetch'
+            ? 'Unable to connect to the server. Please try again later.'
+            : error.message || 'Something went wrong. Please try again.';
+
+      } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send Message';
+
+      }
+
+    });
+
+  }
 
   function showFieldError(inputEl, hasError) {
     const parent = inputEl.closest('.form-group');
@@ -516,7 +516,7 @@ if (contactForm) {
     init() {
       this.resize();
       window.addEventListener('resize', () => this.resize());
-      
+
       // Auto trigger when main loader screen closes
       setTimeout(() => {
         this.play();
@@ -559,7 +559,7 @@ if (contactForm) {
           const distance = r + c;
           const delay = distance * this.stagger;
           const color = this.colors[(r * 7 + c * 13) % this.colors.length];
-          
+
           pixels.push({
             x: c * cellWidth,
             y: r * cellHeight,
@@ -592,7 +592,7 @@ if (contactForm) {
               this.ctx.save();
               this.ctx.globalAlpha = alpha;
               this.ctx.fillStyle = p.color;
-              
+
               const centerX = p.x + p.w / 2;
               const centerY = p.y + p.h / 2;
               const drawW = p.w * scale;
@@ -635,7 +635,7 @@ if (contactForm) {
     constructor(canvasId, options = {}) {
       this.canvas = document.getElementById(canvasId);
       if (!this.canvas) return;
-      
+
       this.ctx = this.canvas.getContext('2d');
       this.sparkColor = options.sparkColor || '#2563EB';
       this.sparkSize = options.sparkSize || 10;
@@ -643,7 +643,7 @@ if (contactForm) {
       this.sparkCount = options.sparkCount || 10;
       this.duration = options.duration || 400;
       this.extraScale = options.extraScale || 2;
-      
+
       this.sparks = [];
       this.isAnimating = false;
 
@@ -653,7 +653,7 @@ if (contactForm) {
     init() {
       this.resize();
       window.addEventListener('resize', () => this.resize());
-      
+
       window.addEventListener('pointerdown', (e) => {
         this.addSparkBurst(e.clientX, e.clientY);
       });
@@ -696,9 +696,9 @@ if (contactForm) {
       this.sparks.forEach(spark => {
         const elapsed = now - spark.startTime;
         const progress = Math.min(elapsed / this.duration, 1);
-        
+
         const easeOut = 1 - Math.pow(1 - progress, 2);
-        
+
         const startDist = this.sparkRadius * easeOut;
         const currentSparkLength = this.sparkSize * (1 + (this.extraScale - 1) * easeOut) * (1 - progress);
         const alpha = 1 - progress;
