@@ -29,7 +29,7 @@ app = Flask(__name__)
 # Configure CORS
 raw_origins = os.getenv(
     "FRONTEND_ORIGINS",
-    "http://localhost:8000,http://127.0.0.1:8000,http://127.0.0.1:5500,http://localhost:5500"
+    "http://localhost:8000,http://127.0.0.1:8000,http://127.0.0.1:5500,http://localhost:5500,https://my-portfolio-api-kpq5.onrender.com"
 )
 allowed_origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
 
